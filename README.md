@@ -168,6 +168,13 @@ Contoh penerapan di proyek ini:
 - AI-Assisted UI/UX: design system Tailwind (sky-600, rounded-xl/2xl) pada `resources/js/pages/Dashboard.vue` dan bottom nav mobile di `resources/js/components/MobileBottomNav.vue`.
 - Graphify: pemetaan codebase untuk menemukan komponen/relasi dengan cepat tanpa membaca seluruh repo.
 
+## Agent Skills, Docs, dan Efisiensi Token
+
+- **Agent Skills** (`.agents/skills`, Laravel Boost rules) berisi instruksi domain (Laravel, Inertia Vue, Tailwind, testing) yang dimuat saat dibutuhkan, sehingga hasil tetap konsisten dengan stack tanpa menulis ulang aturan.
+- **Dokumentasi proyek** (`README.md`, `readme_guide.txt`, `pengerjaan.txt`) menjadi sumber kebenaran untuk onboarding/demo; prompt cukup merujuk ke docs, bukan menjelaskan ulang seluruh konteks.
+- **Efisiensi token**: gunakan konteks terarah (file spesifik + skill relevan) dan pemetaan codebase (Graphify) untuk navigasi, hindari membaca seluruh repo. Dengan memanfaatkan **AI free trial** (Claude/ChatGPT/Gemini/DeepSeek, dll.), pendekatan ini cukup untuk mengembangkan aplikasi yang lengkap dari aspek fitur dengan biaya token lebih rendah.
+- **Pendekatan**: spec singkat -> pilih skill/docs relevan -> edit terarah -> build/test -> review -> commit. Ini menjaga fitur tetap lengkap dan konsisten.
+
 ## Credit
 
 Dibuat oleh **Wahyu Sahri Rhamadhan**  
