@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useAppearance } from '@/composables/useAppearance';
 import {
     Archive,
@@ -19,6 +20,48 @@ import {
 } from 'lucide-vue-next';
 
 const { appearance, updateAppearance } = useAppearance();
+
+const showInstallModal = ref(false);
+const deferredPrompt = ref<any>(null);
+const isStandalone = ref(false);
+
+const handleBeforeInstallPrompt = (event: Event) => {
+    event.preventDefault();
+    deferredPrompt.value = event;
+    if (!isStandalone.value) {
+        showInstallModal.value = true;
+    }
+};
+
+const handleAppInstalled = () => {
+    showInstallModal.value = false;
+    deferredPrompt.value = null;
+};
+
+onMounted(() => {
+    isStandalone.value =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        (window.navigator as any).standalone === true;
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+});
+
+onBeforeUnmount(() => {
+    window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.removeEventListener('appinstalled', handleAppInstalled);
+});
+
+const installApp = async () => {
+    if (!deferredPrompt.value) return;
+    deferredPrompt.value.prompt();
+    await deferredPrompt.value.userChoice;
+    showInstallModal.value = false;
+    deferredPrompt.value = null;
+};
+
+const dismissInstall = () => {
+    showInstallModal.value = false;
+};
 
 const toggleTheme = () => {
     updateAppearance(appearance.value === 'dark' ? 'light' : 'dark');
@@ -362,5 +405,41 @@ const roles = [
                 </div>
             </div>
         </footer>
+    </div>
+    <!-- PWA install modal -->
+    <div
+        v-if="showInstallModal"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm"
+    >
+        <div class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
+            <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-600 text-white shadow-md shadow-sky-600/30">
+                    <Archive class="h-5 w-5" />
+                </div>
+                <div>
+                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">Install Aplikasi</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Inventaris RT</p>
+                </div>
+            </div>
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300">
+                Pasang aplikasi di perangkat Anda untuk akses lebih cepat, ikon di home screen, dan pengalaman seperti aplikasi native.
+            </p>
+            <div class="mt-6 flex gap-3">
+                <button
+                    type="button"
+                    @click="dismissInstall"
+                    class="inline-flex h-10 flex-1 items-center justify-center rounded-lg border border-sky-200 bg-white text-sm font-medium text-sky-700 transition-colors hover:bg-sky-50 dark:border-sky-800 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-sky-950/50"
+                >
+                    Nanti
+                </button>
+                <button
+                    type="button"
+                    @click="installApp"
+                    class="inline-flex h-10 flex-1 items-center justify-center rounded-lg bg-sky-600 text-sm font-semibold text-white shadow-md shadow-sky-600/30 transition-all hover:bg-sky-700"
+                >
+                    Install
+                </button>
+            </div>
+        </div>
     </div>
 </template>
