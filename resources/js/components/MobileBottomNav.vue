@@ -2,13 +2,17 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { usePage } from '@inertiajs/vue3';
 import { Link } from '@inertiajs/vue3';
-import { Database, LayoutGrid, LogOut, Package, QrCode, Ruler, Settings, Tag, User } from 'lucide-vue-next';
+import { Database, LayoutGrid, LogOut, Moon, Package, QrCode, Ruler, Settings, Sun, Tag, User } from 'lucide-vue-next';
+import { useAppearance } from '@/composables/useAppearance';
 import LogoutConfirm from '@/components/LogoutConfirm.vue';
 import { computed, ref } from 'vue';
 
 const page = usePage();
 const user = computed(() => (page.props as any)?.auth?.user);
 const isAdmin = computed(() => user.value?.role === 'admin');
+
+const { appearance, updateAppearance } = useAppearance();
+const toggleTheme = () => updateAppearance(appearance.value === 'dark' ? 'light' : 'dark');
 
 const profileOpen = ref(false);
 const masterOpen = ref(false);
@@ -132,6 +136,15 @@ const closeMaster = () => {
                             <Database class="h-5 w-5 text-sky-700 dark:text-sky-400" />
                             Backup
                         </Link>
+                        <button
+                            type="button"
+                            class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 font-label text-label-lg text-light-on-surface hover:bg-sky-50 dark:text-dark-on-surface dark:hover:bg-dark-surface-container"
+                            @click="toggleTheme"
+                        >
+                            <Sun v-if="appearance === 'dark'" class="h-5 w-5 text-sky-700 dark:text-sky-400" />
+                            <Moon v-else class="h-5 w-5 text-sky-700 dark:text-sky-400" />
+                            {{ appearance === 'dark' ? 'Mode Terang' : 'Mode Gelap' }}
+                        </button>
                         <button
                             type="button"
                             class="flex w-full items-center gap-3 rounded-md px-3 py-2.5 font-label text-label-lg text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
