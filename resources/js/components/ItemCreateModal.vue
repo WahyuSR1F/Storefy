@@ -4,7 +4,7 @@ import InputError from '@/components/InputError.vue';
 import { type Category, type Item } from '@/types';
 import { useForm } from '@inertiajs/vue3';
 import { Camera, X } from 'lucide-vue-next';
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onUnmounted, ref } from 'vue';
 
 const props = defineProps<{
     categories: Category[];
@@ -41,6 +41,7 @@ const photoStatus = ref(props.item?.photo_path ? 'Foto saat ini tersimpan. Ungga
 const showCamera = ref(false);
 const cameraError = ref('');
 const videoRef = ref<HTMLVideoElement | null>(null);
+const facingMode = ref<'environment' | 'user'>('environment');
 let cameraStream: MediaStream | null = null;
 
 const stopCamera = () => {
@@ -49,7 +50,7 @@ const stopCamera = () => {
     showCamera.value = false;
 };
 
-const openCamera = async () => {
+const startCamera = async (mode: 'environment' | 'user' = facingMode.value) => {
     cameraError.value = '';
 
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -58,24 +59,32 @@ const openCamera = async () => {
     }
 
     try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: 'environment' },
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: mode },
             audio: false,
         });
+        cameraStream?.getTracks().forEach((track) => track.stop());
+        cameraStream = stream;
+        facingMode.value = mode;
         showCamera.value = true;
+        await nextTick();
+        if (videoRef.value) {
+            videoRef.value.srcObject = stream;
+            await videoRef.value.play().catch(() => undefined);
+        }
     } catch {
         cameraError.value = 'Kamera tidak dapat diakses. Izinkan akses kamera atau gunakan Upload Foto.';
     }
 };
 
-watch(showCamera, async (val) => {
-    if (!val) return;
-    await nextTick();
-    if (cameraStream && videoRef.value) {
-        videoRef.value.srcObject = cameraStream;
-        await videoRef.value.play().catch(() => undefined);
-    }
-}, { flush: 'post' });
+const openCamera = async () => {
+    await startCamera('environment');
+};
+
+const toggleCamera = async () => {
+    const nextMode = facingMode.value === 'environment' ? 'user' : 'environment';
+    await startCamera(nextMode);
+};
 
 const capturePhoto = () => {
     const video = videoRef.value;
@@ -144,7 +153,7 @@ const submit = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
-            class="relative my-auto w-full max-w-5xl rounded-lg border border-sky-100 bg-light-surface p-xl shadow-lg shadow-sky-600/5 dark:border-sky-900/50 dark:bg-dark-surface"
+            class="relative my-auto max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-lg border border-sky-100 bg-light-surface p-xl shadow-lg shadow-sky-600/5 dark:border-sky-900/50 dark:bg-dark-surface"
         >
             <header class="mb-lg flex items-center justify-between gap-md border-b border-sky-100 pb-md dark:border-dark-outline-variant">
                 <div class="flex items-center gap-md">
@@ -390,16 +399,25 @@ const submit = () => {
                         <X class="h-5 w-5" />
                     </button>
                 </div>
-                <video ref="videoRef" autoplay playsinline muted class="w-full max-w-2xl rounded-lg border border-sky-800 bg-black"></video>
+                <video ref="videoRef" autoplay playsinline muted class="w-full max-w-md max-h-[50vh] rounded-lg border border-sky-800 bg-black object-cover"></video>
                 <p v-if="cameraError" class="text-center font-label text-label-sm text-red-400">{{ cameraError }}</p>
-                <button
-                    type="button"
-                    @click="capturePhoto"
-                    class="inline-flex h-10 items-center justify-center gap-sm rounded bg-sky-600 px-lg font-label text-label-lg text-white shadow-md shadow-sky-600/30 hover:bg-sky-700"
-                >
-                    <Camera class="h-[18px] w-[18px]" />
-                    Ambil Foto
-                </button>
+                <div class="flex flex-wrap items-center justify-center gap-sm">
+                    <button
+                        type="button"
+                        @click="toggleCamera"
+                        class="inline-flex h-10 items-center justify-center gap-sm rounded border border-sky-700 bg-dark-surface px-lg font-label text-label-lg text-sky-300 hover:bg-dark-surface-container"
+                    >
+                        Ganti Kamera ({{ facingMode === 'environment' ? 'Belakang' : 'Depan' }})
+                    </button>
+                    <button
+                        type="button"
+                        @click="capturePhoto"
+                        class="inline-flex h-10 items-center justify-center gap-sm rounded bg-sky-600 px-lg font-label text-label-lg text-white shadow-md shadow-sky-600/30 hover:bg-sky-700"
+                    >
+                        <Camera class="h-[18px] w-[18px]" />
+                        Ambil Foto
+                    </button>
+                </div>
             </div>
         </section>
     </div>
