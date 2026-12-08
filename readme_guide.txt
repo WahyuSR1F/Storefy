@@ -110,6 +110,13 @@ Penerapan topik AI dalam proyek ini:
 - AI-Assisted UI/UX: design system Tailwind + komponen aksesibel (Headless UI/Radix) sebagai guardrail agar UI tetap konsisten dan mobile-first.
 - Codebase Graph Mapping & Token Optimization (Graphify): pemetaan relasi file/simbol untuk navigasi cepat dan konteks yang efisien (mengurangi token yang tidak perlu).
 
+Contoh di proyek ini:
+- LLM Prompting & Integration: modal logout (`resources/js/components/LogoutConfirm.vue`), modal install PWA (`resources/js/pages/Welcome.vue`).
+- AI Agent Orchestration: edit terarah + verifikasi `npm run build` dan `php artisan test --compact`.
+- Spec-Driven Development: requirement singkat -> perubahan minimal -> verifikasi.
+- AI-Assisted UI/UX: Tailwind sky-600, rounded-xl/2xl, bottom nav mobile (`resources/js/components/MobileBottomNav.vue`).
+- Graphify: pemetaan codebase untuk navigasi cepat tanpa membaca seluruh repo.
+
 9) Credit
 ---------
 Created by Wahyu Sahri Rhamadhan
