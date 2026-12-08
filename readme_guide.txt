@@ -22,7 +22,7 @@ Keunggulan utama:
 - Stiker QR per barang + scan instan.
 - Cetak stiker massal (grid + garis potong).
 - UI sederhana, aksi utama 1-2 tap.
-- Role-based (admin, petugas, ketua RT).
+- Role-based (demo: hanya admin; otorisasi disederhanakan untuk demo).
 - Backup & restore database.
 
 2) Cara Demo Cepat (tanpa setup panjang)
@@ -38,8 +38,6 @@ Jika aplikasi sudah berjalan (http://localhost:8000):
 3) Akun Demo
 ------------
 - admin@example.com / password123 (Admin)
-- petugas@example.com / password123 (Petugas)
-- ketua@example.com / password123 (Ketua RT)
 
 4) Setup Singkat (Developer)
 ----------------------------
@@ -104,6 +102,13 @@ Pendekatan yang dipakai: issue singkat -> agent mengubah kode -> build/test -> r
 Tools yang relevan (contoh ekosistem): Codebuff, Claude Code, Cursor, Codex CLI, Gemini CLI, OpenCode;
 LLM (Claude, ChatGPT, Gemini, DeepSeek, GLM, Nemotron) untuk prompting & integrasi;
 skill/instruksi agent untuk konsistensi desain & kualitas; Graphify untuk mapping codebase.
+
+Penerapan topik AI dalam proyek ini:
+- LLM Prompting & Integration: prompt per task (backend/UI/test) dengan konteks kode + aturan proyek (Laravel Boost skills) agar perubahan kecil dan konsisten.
+- AI Agent Orchestration: agent membaca struktur, mengedit terarah, menjalankan build/test, lalu review manusia (loop cepat).
+- Spec-Driven Development: requirement singkat -> perubahan minimal -> verifikasi (build/test) -> iterasi.
+- AI-Assisted UI/UX: design system Tailwind + komponen aksesibel (Headless UI/Radix) sebagai guardrail agar UI tetap konsisten dan mobile-first.
+- Codebase Graph Mapping & Token Optimization (Graphify): pemetaan relasi file/simbol untuk navigasi cepat dan konteks yang efisien (mengurangi token yang tidak perlu).
 
 9) Credit
 ---------

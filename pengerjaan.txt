@@ -45,3 +45,5 @@ Catatan pendekatan Agentic AI & Developer Tools
 - Agentic AI dipakai untuk: membaca struktur proyek, mengedit file secara terarah, menjalankan perintah verifikasi, dan menjaga perubahan tetap kecil.
 - Workflow yang sesuai untuk proyek ini: spec/issue singkat -> agent mengubah kode -> build/test -> review manusia.
 - Tools yang relevan untuk workflow semacam ini (contoh ekosistem): Codebuff / Claude Code / Cursor / Codex CLI / Gemini CLI / OpenCode; LLM (Claude, ChatGPT, Gemini, DeepSeek, dll.) untuk prompting & integrasi; skill/instruksi agent untuk konsistensi desain & kualitas.
+- Penerapan topik AI: LLM Prompting & Integration, AI Agent Orchestration, Spec-Driven Development, AI-Assisted UI/UX, dan Codebase Graph Mapping & Token Optimization (Graphify).
+- Demo role: hanya admin (otorisasi disederhanakan).

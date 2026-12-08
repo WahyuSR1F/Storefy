@@ -36,7 +36,7 @@ Fokus bukan hanya "bisa coding", tapi **memecahkan masalah pengguna**:
 - **QR Code per barang**: setiap barang punya stiker QR unik; scan instan untuk lihat detail/stok/lokasi.
 - **Cetak stiker massal**: pilih banyak barang → cetak satu halaman (grid + garis potong putus-putus).
 - **Tanpa panduan panjang**: UI sederhana, ikon konsisten, aksi utama jelas.
-- **Role-based**: admin, petugas, ketua RT dengan hak akses berbeda.
+- **Role-based (demo)**: saat ini hanya role **admin**; otorisasi disederhanakan untuk demo (tanpa batasan per role).
 - **Backup & restore**: fitur backup database terintegrasi.
 - **Dark/Light mode**: satu toggle global, konsisten di seluruh aplikasi.
 
@@ -118,11 +118,9 @@ php artisan optimize
 
 ## Akun Demo (setelah seed)
 
-| Role      | Email                | Password     |
-|-----------|----------------------|--------------|
-| Admin     | admin@example.com    | password123  |
-| Petugas   | petugas@example.com   | password123  |
-| Ketua RT  | ketua@example.com     | password123  |
+| Role  | Email             | Password     |
+|-------|-------------------|--------------|
+| Admin | admin@example.com | password123  |
 
 ---
 
@@ -152,6 +150,16 @@ tests/Feature/            # Feature tests
 ```
 
 ---
+
+## AI-Native Development Workflow
+
+Proyek ini dikembangkan dengan pendekatan AI-assisted yang terstruktur:
+
+- **LLM Prompting & Integration**: prompting terfokus per task (UI, backend, test), memanfaatkan konteks codebase dan aturan proyek (Laravel Boost skills) agar perubahan kecil dan konsisten.
+- **AI Agent Orchestration**: agent membaca struktur, mengedit file terarah, menjalankan build/test, lalu review manusia (loop cepat).
+- **Spec-Driven Development**: requirement singkat -> perubahan minimal -> verifikasi (build/test) -> iterasi.
+- **AI-Assisted UI/UX**: design system Tailwind + komponen aksesibel (Headless UI/Radix) dijadikan guardrail agar UI tetap konsisten dan mobile-first.
+- **Codebase Graph Mapping & Token Optimization (Graphify)**: pemetaan relasi file/simbol untuk navigasi cepat dan penggunaan konteks yang efisien (mengurangi token yang tidak perlu).
 
 ## Credit
 

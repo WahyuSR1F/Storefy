@@ -9,7 +9,6 @@ import {
     ShieldCheck,
     DatabaseBackup,
     Tags,
-    Users,
     Package,
     QrCode,
     ArrowRight,
@@ -102,19 +101,9 @@ const features = [
 
 const roles = [
     {
-        icon: Users,
-        title: 'Petugas',
-        description: 'Kelola barang: tambah, ubah, hapus, dan cari.',
-    },
-    {
         icon: ShieldCheck,
-        title: 'Ketua RT',
-        description: 'Lihat dan cari barang secara read-only.',
-    },
-    {
-        icon: DatabaseBackup,
         title: 'Admin',
-        description: 'Akses penuh termasuk backup dan restore database.',
+        description: 'Akses penuh: kelola barang, kategori, unit, backup, dan restore database.',
     },
 ];
 </script>

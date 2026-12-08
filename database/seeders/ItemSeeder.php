@@ -17,9 +17,9 @@ class ItemSeeder extends Seeder
      */
     public function run(): void
     {
-        $petugas = User::where('email', 'petugas@example.com')->first();
+        $admin = User::where('email', 'admin@example.com')->first();
 
-        if (! $petugas) {
+        if (! $admin) {
             return;
         }
 
@@ -104,7 +104,7 @@ class ItemSeeder extends Seeder
                 Item::firstOrCreate(
                     ['name' => $itemData['name'], 'category_id' => $category->id],
                     array_merge($itemData, [
-                        'user_id' => $petugas->id,
+                        'user_id' => $admin->id,
                         'category_id' => $category->id,
                         'description' => "Barang inventaris {$itemData['name']} untuk keperluan RT",
                     ])
