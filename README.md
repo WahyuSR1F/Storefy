@@ -1,4 +1,6 @@
-# Inventaris RT
+# Inventaris RT (Storefy)
+<img width="1920" height="1080" alt="Tambahkan subjudul" src="https://github.com/user-attachments/assets/a855095a-4115-48c7-a101-e139b5fc34ea" />
+
 
 Aplikasi inventaris barang untuk Rumah Tangga (RT) yang **user-friendly**, mobile-first, dan bisa dipakai tanpa membaca panduan panjang. Dibangun dengan **Laravel 12 + Inertia.js + Vue 3 + Tailwind CSS**, dengan dukungan **PWA** agar bisa di-install di HP.
 
