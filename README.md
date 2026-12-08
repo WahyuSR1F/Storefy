@@ -1,0 +1,161 @@
+# Inventaris RT
+
+Aplikasi inventaris barang untuk Rumah Tangga (RT) yang **user-friendly**, mobile-first, dan bisa dipakai tanpa membaca panduan panjang. Dibangun dengan **Laravel 12 + Inertia.js + Vue 3 + Tailwind CSS**, dengan dukungan **PWA** agar bisa di-install di HP.
+
+> Created by **Wahyu Sahri Rhamadhan** — https://www.wahyusahrirhamadhan.web.id/
+
+---
+
+## Latar Belakang & Masalah
+
+Sebelumnya pencatatan barang dilakukan dengan cara: **foto barang → simpan di Google Drive → catat di spreadsheet**. Alur ini menyulitkan tim RT karena:
+- data tersebar di banyak tempat (foto, drive, spreadsheet),
+- sulit mencari barang tertentu (kode, kategori, lokasi),
+- stok & kondisi barang tidak mudah dicek dari HP,
+- tidak ada jejak perubahan yang konsisten.
+
+**Inventaris RT** menyatukan semuanya: data barang, foto, kategori, unit, lokasi, stok, hingga stiker QR dalam satu aplikasi yang mudah dipakai di HP.
+
+---
+
+## Pendekatan Product Engineer
+
+Fokus bukan hanya "bisa coding", tapi **memecahkan masalah pengguna**:
+
+1. **Problem framing** — tim RT bukan IT; kebutuhan utama adalah *cepat input, cepat cari, cepat cek*.
+2. **Mobile-first** — mayoritas akses dari HP, jadi UI dirancang untuk layar kecil (bottom nav, top bar, modal responsif).
+3. **Friction reduction** — aksi utama (tambah barang, scan, cetak stiker) dibuat 1-2 tap; tidak ada panduan panjang.
+4. **Safety** — logout butuh konfirmasi; soft delete; role-based access (admin, petugas, ketua RT).
+5. **Verifikasi** — build/test dijalankan setelah perubahan; perubahan dibuat sekecil mungkin agar risiko rendah.
+
+---
+
+## Keunggulan Dibanding Inventaris Lain
+
+- **Mobile-first + PWA**: bisa di-install seperti aplikasi native, tetap berjalan di browser.
+- **QR Code per barang**: setiap barang punya stiker QR unik; scan instan untuk lihat detail/stok/lokasi.
+- **Cetak stiker massal**: pilih banyak barang → cetak satu halaman (grid + garis potong putus-putus).
+- **Tanpa panduan panjang**: UI sederhana, ikon konsisten, aksi utama jelas.
+- **Role-based**: admin, petugas, ketua RT dengan hak akses berbeda.
+- **Backup & restore**: fitur backup database terintegrasi.
+- **Dark/Light mode**: satu toggle global, konsisten di seluruh aplikasi.
+
+---
+
+## Tech Stack
+
+- **Backend**: Laravel 12 (PHP 8.2), Eloquent, SQLite (default) / MySQL / PostgreSQL
+- **Frontend**: Inertia.js v2, Vue 3, TypeScript, Tailwind CSS 3
+- **UI**: Headless UI, Radix Vue, Lucide icons
+- **Testing**: Pest (Feature + Unit)
+- **Tools**: Vite, Pint, ESLint, Prettier
+- **PWA**: manifest + service worker
+
+---
+
+## Design System
+
+Aplikasi ini menggunakan **Tailwind CSS** sebagai design system utama, dengan konvensi:
+
+- **Warna aksen**: sky (blue) — `sky-600` untuk aksi utama.
+- **Radius**: `rounded-xl` untuk card, `rounded-2xl` untuk ikon container.
+- **Spacing**: skala Tailwind standar (4/6/8/12).
+- **Typography**: font sans default Laravel (Inter/system).
+- **Dark mode**: class-based (`dark:` variants), satu toggle global.
+- **Responsif**: mobile-first; breakpoint `sm:`/`md:`/`lg:`.
+- **Komponen**: Headless UI (modal, dialog, menu) + Radix Vue (primitif aksesibel).
+- **Ikon**: Lucide Vue Next, ukuran konsisten (`h-4 w-4` / `h-5 w-5` / `h-6 w-6`).
+
+Panduan singkat styling (contoh):
+
+```html
+<button class="rounded-xl bg-sky-600 px-4 py-2 text-sm font-medium text-white hover:bg-sky-700 dark:bg-sky-500">
+  Simpan
+</button>
+```
+
+---
+
+## Setup (Local)
+
+### Prasyarat
+- PHP 8.2+
+- Composer
+- Node.js 20+
+- SQLite (default) atau MySQL/PostgreSQL
+
+### Langkah
+
+```bash
+# 1. Clone & install dependensi
+git clone <repo-url> inventaris-rt
+cd inventaris-rt
+composer install
+npm install
+
+# 2. Konfigurasi environment
+cp .env.example .env
+php artisan key:generate
+
+# 3. Database (SQLite default)
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 4. Jalankan dev server
+composer run dev   # atau: php artisan serve + npm run dev
+```
+
+Aplikasi berjalan di `http://localhost:8000`.
+
+### Build produksi
+
+```bash
+npm run build
+php artisan optimize
+```
+
+---
+
+## Akun Demo (setelah seed)
+
+| Role      | Email                | Password     |
+|-----------|----------------------|--------------|
+| Admin     | admin@example.com    | password123  |
+| Petugas   | petugas@example.com   | password123  |
+| Ketua RT  | ketua@example.com     | password123  |
+
+---
+
+## Testing
+
+```bash
+# Semua test
+php artisan test --compact
+
+# Test spesifik
+php artisan test --compact tests/Feature/DashboardTest.php
+```
+
+---
+
+## Struktur Folder Utama
+
+```
+app/Http/Controllers/     # Controller
+resources/js/pages/       # Halaman Inertia (Vue)
+resources/js/components/  # Komponen Vue
+resources/js/utils/       # Helper (barcode/QR)
+public/manifest.json      # PWA manifest
+public/sw.js              # Service worker
+database/seeders/         # Data awal
+tests/Feature/            # Feature tests
+```
+
+---
+
+## Credit
+
+Dibuat oleh **Wahyu Sahri Rhamadhan**  
+https://www.wahyusahrirhamadhan.web.id/
+
+Dikembangkan dengan pendekatan Agentic AI & Developer Tools (Codebuff) untuk iterasi cepat, konsisten, dan terverifikasi.

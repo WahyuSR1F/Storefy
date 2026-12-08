@@ -1,0 +1,47 @@
+DESKRIPSI SINGKAT PENGERJAAN
+============================
+
+Nama proyek : Inventaris RT
+Tanggal     : 2026-05-13
+Peran fokus : Product Engineer (problem framing, UX, implementasi, verifikasi)
+
+Ringkasan
+---------
+Pengerjaan dilakukan dengan bantuan Agentic AI coding assistant (Codebuff) yang bekerja langsung di dalam codebase (read/edit/build). Pendekatan yang dipakai: memahami konteks produk dan kode yang sudah ada, menentukan perubahan terkecil yang berdampak ke pengalaman pengguna, mengimplementasikan, lalu memverifikasi dengan build/test.
+
+Pekerjaan yang dilakukan pada sesi ini
+--------------------------------------
+1. Mobile-first UI
+   - Menambahkan bottom navigation khusus mobile (Beranda, Barang, tombol tengah Scan, Kategori, Profil).
+   - Menyembunyikan sidebar di layar kecil dan menggantinya dengan top navbar + bottom nav.
+   - Merapikan header halaman agar konsisten/responsif (judul, aksi utama, tanpa ikon berlebihan di mode mobile).
+   - Menjadikan toggle tema (terang/gelap) hanya di navbar global agar tidak duplikatif.
+
+2. Alur logout yang aman
+   - Mengganti logout langsung dengan modal konfirmasi ("Yakin ingin keluar?") agar tidak logout tidak sengaja.
+
+3. Modal barang yang ramah HP
+   - Layout modal tambah/edit barang dibuat responsif (1 kolom di mobile, field tinggi proporsional).
+   - Frame foto dibuat full-width card di mobile.
+   - Perbaikan aktivasi kamera (inisialisasi stream setelah area video siap + pesan error yang jelas).
+
+4. QR Code / stiker inventaris
+   - Mendukung pilih banyak barang (multi-select) lalu cetak stiker QR sekaligus dalam satu halaman cetak (grid, garis potong putus-putus).
+   - Link URL tidak ditampilkan pada stiker cetak agar rapi (URL tetap ada pada unduhan stiker satuan).
+
+5. PWA & branding
+   - Menambahkan manifest + service worker agar bisa di-install (Add to Home Screen).
+   - Konsistensi nama aplikasi: "Inventaris RT".
+
+6. Landing page
+   - Menambah navigasi anchor ke section.
+   - Menambah section penjelasan "Inventaris Berbasis QR Code" (stiker QR otomatis, scan instan, cetak massal).
+
+7. Verifikasi
+   - Build frontend: `npm run build` (berhasil).
+
+Catatan pendekatan Agentic AI & Developer Tools
+-----------------------------------------------
+- Agentic AI dipakai untuk: membaca struktur proyek, mengedit file secara terarah, menjalankan perintah verifikasi, dan menjaga perubahan tetap kecil.
+- Workflow yang sesuai untuk proyek ini: spec/issue singkat -> agent mengubah kode -> build/test -> review manusia.
+- Tools yang relevan untuk workflow semacam ini (contoh ekosistem): Codebuff / Claude Code / Cursor / Codex CLI / Gemini CLI / OpenCode; LLM (Claude, ChatGPT, Gemini, DeepSeek, dll.) untuk prompting & integrasi; skill/instruksi agent untuk konsistensi desain & kualitas.
